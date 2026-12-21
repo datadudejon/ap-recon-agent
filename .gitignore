@@ -9,5 +9,4 @@ data/payments.csv
 data/memory.json
 data/approvals.csv
 data/.cache/
-data/sample_invoices/
 *.log
