@@ -1,0 +1,385 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AP Desk · Invoice Reconciliation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&family=Instrument+Serif:ital@0;1&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="brand-mark">A</div>
+        <div class="brand-text">
+          <div class="brand-name">AP Desk</div>
+          <div class="brand-tag">Invoice reconciliation</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-tab="inbox">
+          <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 5.2 3.9 3a1 1 0 0 1 .8-.5h6.6a1 1 0 0 1 .8.5l1.4 2.2v6.8a1 1 0 0 1-1 1H3.5a1 1 0 0 1-1-1z"/>
+            <path d="M2.5 8.5h3.2l.8 1.7h2l.8-1.7h3.2"/>
+          </svg>
+          <span>Inbox</span>
+          <span class="nav-badge" id="nav-inbox-count">0</span>
+        </button>
+        <button class="nav-item" data-tab="pos">
+          <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="3.5" y="2.5" width="9" height="11" rx="1.5"/>
+            <path d="M5.8 6h4.4M5.8 8.5h4.4M5.8 11h2.8"/>
+          </svg>
+          <span>Purchase orders</span>
+        </button>
+        <button class="nav-item" data-tab="grn">
+          <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M2.5 4.5h6.5v7.2H2.5z"/>
+            <path d="M9 6.8h2.6l1.9 2.1v2.8H9z"/>
+            <circle cx="4.6" cy="12.5" r="1.1"/>
+            <circle cx="11" cy="12.5" r="1.1"/>
+          </svg>
+          <span>Delivery receipts</span>
+        </button>
+        <button class="nav-item" data-tab="log">
+          <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3.5 4.5h9M3.5 8h9M3.5 11.5h5.5"/>
+            <circle cx="11.8" cy="11.5" r="1.1"/>
+          </svg>
+          <span>Reconciliation log</span>
+        </button>
+        <button class="nav-item" data-tab="outbox">
+          <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="2.5" y="4" width="11" height="8" rx="1.5"/>
+            <path d="M3 4.5 8 8.5l5-4"/>
+          </svg>
+          <span>Outbox</span>
+        </button>
+        <button class="nav-item" data-tab="payments">
+          <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <rect x="2.5" y="4" width="11" height="8" rx="1.5"/>
+            <path d="M2.5 6.5h11"/>
+          </svg>
+          <span>Payments</span>
+        </button>
+        <button class="nav-item" data-tab="approvals">
+          <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <circle cx="8" cy="8" r="5.5"/>
+            <path d="M5.6 8.2 7.3 9.9 10.4 6.6"/>
+          </svg>
+          <span>Approvals</span>
+        </button>
+        <button class="nav-item" data-tab="memory">
+          <svg class="nav-icon" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M3 3h4.5L13 8.5 8.5 13 3 7.5z"/>
+            <circle cx="5.4" cy="5.4" r=".9"/>
+          </svg>
+          <span>Memory</span>
+        </button>
+      </nav>
+    </aside>
+
+    <div class="main">
+      <header class="page-head">
+        <div>
+          <h1 id="page-title">Inbox</h1>
+          <p id="page-subtitle" class="page-sub">Review incoming invoices and decide what to pay.</p>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- ================= INBOX ================= -->
+        <section id="tab-inbox" class="tab-panel">
+          <div class="stats-row">
+            <div class="stat">
+              <div class="stat-label">Processed today</div>
+              <div class="stat-value" id="stat-today">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Ready to pay</div>
+              <div class="stat-value pay" id="stat-pay">0</div>
+            </div>
+            <div class="stat">
+              <div class="stat-label">Needs review or hold</div>
+              <div class="stat-value hold" id="stat-hold">0</div>
+            </div>
+          </div>
+
+          <div class="inbox-grid">
+            <div class="stack">
+              <div class="card">
+                <div class="card-head">
+                  <h2>Upload an invoice</h2>
+                  <span class="hint">PDF, PNG or JPG</span>
+                </div>
+                <div id="dropzone" class="dropzone">
+                  <svg class="dz-icon" viewBox="0 0 16 16" aria-hidden="true">
+                    <path d="M8 10.5V3M5 5.8 8 2.8l3 3M3 11.5v1.5h10v-1.5"/>
+                  </svg>
+                  <p>Drop a file here, or click to browse</p>
+                  <input id="file-input" type="file" accept=".pdf,.png,.jpg,.jpeg" hidden />
+                </div>
+                <div class="upload-row">
+                  <span id="file-name" class="file-name"></span>
+                  <button id="btn-reconcile" class="btn primary" disabled>Reconcile invoice</button>
+                </div>
+              </div>
+
+              <div class="card" id="samples-card">
+                <div class="card-head">
+                  <h2>Sample invoices</h2>
+                  <button id="btn-run-batch" class="btn small">Run all</button>
+                </div>
+                <div id="sample-list" class="sample-list"></div>
+              </div>
+
+              <div id="progress" class="card progress-card hidden" aria-busy="true">
+                <div class="progress-head">
+                  <div class="progress-visual">
+                    <div class="spinner" id="progress-spinner"></div>
+                    <div class="scan-visual hidden" id="scan-visual" aria-hidden="true">
+                      <svg class="scan-svg" viewBox="0 0 64 64">
+                        <path class="scan-doc" d="M18 8h20l8 8v40a3 3 0 0 1-3 3H18a3 3 0 0 1-3-3V11a3 3 0 0 1 3-3z"/>
+                        <path class="scan-fold" d="M38 8v8h8"/>
+                        <line class="scan-line" x1="22" y1="26" x2="39" y2="26"/>
+                        <line class="scan-line" x1="22" y1="32" x2="44" y2="32"/>
+                        <line class="scan-line" x1="22" y1="38" x2="36" y2="38"/>
+                        <line class="scan-line" x1="22" y1="44" x2="41" y2="44"/>
+                        <line class="scan-line" x1="22" y1="50" x2="30" y2="50"/>
+                        <rect class="scan-highlight h1" x="20" y="23" width="26" height="6" rx="2"/>
+                        <rect class="scan-highlight h2" x="20" y="35" width="26" height="6" rx="2"/>
+                        <g class="scan-lens">
+                          <g class="scan-lens-scale">
+                            <circle class="lens-glass" cx="27" cy="21" r="6"/>
+                            <line class="lens-handle" x1="31.5" y1="25.5" x2="37" y2="31"/>
+                          </g>
+                        </g>
+                      </svg>
+                    </div>
+                  </div>
+                  <div class="progress-headtext">
+                    <div class="progress-text" id="progress-text" aria-live="polite">Working on the invoice…</div>
+                    <div class="progress-sub" id="progress-sub">Live updates from the review</div>
+                  </div>
+                  <div class="progress-timer" id="progress-timer">0:00</div>
+                </div>
+                <ol id="progress-log" class="progress-log"></ol>
+              </div>
+            </div>
+
+            <div class="stack">
+              <div class="card">
+                <div class="card-head">
+                  <h2>Processed queue</h2>
+                  <span id="queue-count" class="hint"></span>
+                </div>
+                <div id="queue-list" class="queue-list">
+                  <div class="empty-state">
+                    <div class="empty-title">No invoices processed yet</div>
+                    <div class="empty-sub">Drop one or pick a sample to see it in action.</div>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <div id="batch-summary" class="card batch-card hidden">
+            <div class="card-head">
+              <h2>Inbox run complete</h2>
+              <span class="hint" id="batch-subtitle"></span>
+            </div>
+            <div class="stats-row batch-stats">
+              <div class="stat"><div class="stat-label">Reviewed</div><div class="stat-value" id="batch-total">0</div></div>
+              <div class="stat"><div class="stat-label">Ready to pay</div><div class="stat-value pay" id="batch-ready">0</div></div>
+              <div class="stat"><div class="stat-label">Needs review</div><div class="stat-value" id="batch-review">0</div></div>
+              <div class="stat"><div class="stat-label">On hold</div><div class="stat-value hold" id="batch-hold">0</div></div>
+            </div>
+            <div id="batch-groups" class="batch-groups"></div>
+            <div class="batch-actions">
+              <button id="btn-batch-stage" class="btn primary">Stage payments for ready invoices</button>
+              <button id="btn-batch-new" class="btn">Run another</button>
+            </div>
+            <div id="batch-result" class="action-result" role="status" aria-live="polite"></div>
+          </div>
+
+          <section id="review" class="card review-card hidden">
+            <div class="review-head">
+              <div>
+                <div class="eyebrow">Invoice review</div>
+                <h2 class="workspace-vendor" id="workspace-vendor"></h2>
+                <div class="workspace-meta" id="workspace-meta"></div>
+              </div>
+              <button id="btn-new" class="btn small">New invoice</button>
+            </div>
+            <div id="verdict-banner" class="verdict-banner tone-review">
+              <div class="verdict-icon" id="verdict-icon">!</div>
+              <div class="verdict-copy">
+                <div class="verdict-top">
+                  <span class="verdict-badge" id="verdict-badge">REVIEW</span>
+                  <span class="verdict-title" id="verdict-title">Checking…</span>
+                </div>
+                <div class="verdict-reason" id="verdict-reason"></div>
+                <div class="verdict-meta" id="verdict-meta"></div>
+              </div>
+              <div class="verdict-amount-wrap">
+                <div class="verdict-amount-label">Invoice total</div>
+                <div class="verdict-amount" id="verdict-amount"></div>
+              </div>
+            </div>
+
+            <div class="review-layout">
+              <div class="review-main">
+                <div class="grid-2 section">
+                  <div>
+                    <h3>Invoice details <span class="hint">(editable)</span></h3>
+                    <div id="invoice-fields" class="fields"></div>
+                  </div>
+                  <div>
+                    <h3>Matched purchase order</h3>
+                    <div id="po-fields" class="fields muted"></div>
+                  </div>
+                </div>
+
+                <div class="section">
+                  <h3>Ordered · Received · Billed</h3>
+                  <div id="three-way" class="three-way"></div>
+                </div>
+
+                <div class="section">
+                  <h3>What needs attention</h3>
+                  <div id="reason-summary" class="reason-summary"></div>
+                  <ul id="discrepancy-list" class="discrepancies"></ul>
+                </div>
+
+                <details class="advanced">
+                  <summary>Why did it decide this?</summary>
+                  <div id="advanced-body" class="advanced-body"></div>
+                </details>
+              </div>
+
+              <aside class="review-rail">
+                <h3>Message to send</h3>
+                <textarea id="draft-message" rows="7"></textarea>
+                <div class="rail-actions">
+                  <button id="btn-copy" class="btn small">
+                    <svg class="btn-icon" viewBox="0 0 16 16" aria-hidden="true">
+                      <rect x="5" y="5" width="8" height="8" rx="1.5"/>
+                      <path d="M3.5 10V3.5H10"/>
+                    </svg>
+                    <span id="copy-label">Copy</span>
+                  </button>
+                </div>
+                <h3 class="rail-subhead">Take action</h3>
+                <div class="action-buttons">
+                  <button id="btn-stage" class="btn primary">Stage payment</button>
+                  <button id="btn-send" class="btn">Send message</button>
+                </div>
+                <div id="action-result" class="action-result" role="status" aria-live="polite"></div>
+                <button id="btn-confirm" class="btn small rail-confirm">Log review</button>
+                <p class="rail-hint">Payment can be staged only when the invoice matches the purchase order and delivery note.</p>
+              </aside>
+            </div>
+          </section>
+        </section>
+
+        <!-- ================= PURCHASE ORDERS ================= -->
+        <section id="tab-pos" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Purchase orders</h2>
+              <button id="btn-reload" class="btn small">Reload from file</button>
+            </div>
+            <p class="hint">What was ordered and agreed with each vendor.</p>
+            <div class="table-wrap"><table id="pos-table"></table></div>
+          </div>
+        </section>
+
+        <!-- ================= DELIVERY RECEIPTS ================= -->
+        <section id="tab-grn" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Delivery receipts</h2>
+            </div>
+            <p class="hint">What the warehouse says actually arrived.</p>
+            <div class="table-wrap"><table id="grn-table"></table></div>
+          </div>
+        </section>
+
+        <!-- ================= RECONCILIATION LOG ================= -->
+        <section id="tab-log" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Reconciliation log</h2>
+              <button id="btn-refresh-log" class="btn small">Refresh</button>
+            </div>
+            <p class="hint">Every reviewed and confirmed invoice.</p>
+            <div class="table-wrap"><table id="log-table"></table></div>
+          </div>
+        </section>
+
+        <!-- ================= OUTBOX ================= -->
+        <section id="tab-outbox" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Outbox</h2>
+              <button id="btn-refresh-outbox" class="btn small">Refresh</button>
+            </div>
+            <p class="hint">Messages the agent prepared and sent on your behalf.</p>
+            <div class="table-wrap"><table id="outbox-table"></table></div>
+          </div>
+        </section>
+
+        <!-- ================= PAYMENTS ================= -->
+        <section id="tab-payments" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Payments</h2>
+              <button id="btn-refresh-payments" class="btn small">Refresh</button>
+            </div>
+            <p class="hint">Invoices staged for payment after approval.</p>
+            <div class="table-wrap"><table id="payments-table"></table></div>
+          </div>
+        </section>
+
+        <!-- ================= APPROVALS ================= -->
+        <section id="tab-approvals" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Approvals</h2>
+              <button id="btn-refresh-approvals" class="btn small">Refresh</button>
+            </div>
+            <p class="hint">Approval requests routed to the right person.</p>
+            <div class="table-wrap"><table id="approvals-table"></table></div>
+            <div id="approvals-result" class="action-result" role="status" aria-live="polite"></div>
+          </div>
+        </section>
+
+        <!-- ================= MEMORY ================= -->
+        <section id="tab-memory" class="tab-panel hidden">
+          <div class="card">
+            <div class="card-head">
+              <h2>Vendor name corrections</h2>
+              <button id="btn-refresh-memory" class="btn small">Refresh</button>
+            </div>
+            <p class="hint">Vendor names you correct are remembered and applied on future invoices.</p>
+            <div class="table-wrap"><table id="memory-alias-table"></table></div>
+          </div>
+          <div class="card">
+            <div class="card-head">
+              <h2>Recent corrections</h2>
+            </div>
+            <p class="hint">Field edits made during review.</p>
+            <div class="table-wrap"><table id="memory-log-table"></table></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <script src="/app.js"></script>
+</body>
+</html>

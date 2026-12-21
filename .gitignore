@@ -1,0 +1,13 @@
+.env
+__pycache__/
+*.pyc
+.venv/
+venv/
+data/recon_log.csv
+data/outbox.csv
+data/payments.csv
+data/memory.json
+data/approvals.csv
+data/.cache/
+data/sample_invoices/
+*.log

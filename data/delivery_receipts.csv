@@ -1,0 +1,13 @@
+grn_number,po_number,vendor_name,received_date,received_quantity,received_amount,currency,notes
+GRN-3041,PO-2041,Dangote Cement Plc,2026-11-20,500,1250000,NGN,500 of 500 bags received
+GRN-3042,PO-2042,Julius Berger Nigeria Plc,2026-12-01,1,3500000,NGN,Phase 2 milestone 1 only
+GRN-3043,PO-2043,MTN Nigeria Communications Ltd,2026-11-25,1,890000,NGN,Full service delivered
+GRN-3044,PO-2044,Jumia Technologies Ltd,2026-11-28,1,345000,NGN,Campaign delivered
+GRN-3045,PO-2045,Globacom Limited,2026-12-02,1,1100000,NGN,Broadband installed
+GRN-3046,PO-2046,TotalEnergies Marketing Nigeria Plc,2026-12-03,2000,2748000,NGN,2000 litres diesel received
+GRN-3047,PO-2047,Fan Milk Plc,2026-12-04,1,420000,NGN,Delivered in full
+GRN-3048,PO-2048,BUA Cement Plc,2026-12-05,313,2000000,NGN,Partial delivery - 313 of 500 bags
+GRN-3049,PO-2049,Azikel Petroleum Ltd,2026-12-06,1,5400000,NGN,AGO delivered
+GRN-3050,PO-2050,Chi Pharma Ltd,2026-12-07,1,780000,NGN,Delivered in full
+GRN-3051,PO-2051,Okada Express Logistics,2026-12-08,1,150000,NGN,Retainer month 1
+GRN-3052,PO-2052,Honeywell Flour Mills Plc,2026-12-09,1,640000,NGN,Delivered in full

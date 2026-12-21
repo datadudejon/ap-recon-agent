@@ -1,0 +1,18 @@
+{
+  "default": { "name": "Finance Manager", "email": "finance@acme.example" },
+  "senior": {
+    "threshold": 5000000,
+    "name": "Finance Director",
+    "email": "director@acme.example"
+  },
+  "departments": {
+    "Procurement": { "name": "Ada Okafor", "email": "ada.okafor@acme.example" },
+    "Engineering": { "name": "Tunde Bello", "email": "tunde.bello@acme.example" },
+    "IT": { "name": "Chidi Nwosu", "email": "chidi.nwosu@acme.example" },
+    "Marketing": { "name": "Ngozi Eze", "email": "ngozi.eze@acme.example" },
+    "Operations": { "name": "Femi Adeyemi", "email": "femi.adeyemi@acme.example" },
+    "Facilities": { "name": "Bola Adekunle", "email": "bola.adekunle@acme.example" },
+    "Health & Safety": { "name": "Kemi Ojo", "email": "kemi.ojo@acme.example" },
+    "Logistics": { "name": "Sola Bakare", "email": "sola.bakare@acme.example" }
+  }
+}

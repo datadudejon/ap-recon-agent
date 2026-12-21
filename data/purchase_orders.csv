@@ -1,0 +1,13 @@
+po_number,vendor_name,po_date,expected_amount,currency,status,requestor,notes
+PO-2041,Dangote Cement Plc,2026-11-02,1250000,NGN,Open,Procurement,Bulk cement delivery
+PO-2042,Julius Berger Nigeria Plc,2026-11-05,4500000,NGN,Open,Engineering,Site construction phase 2
+PO-2043,MTN Nigeria Communications Ltd,2026-11-08,890000,NGN,Open,IT,Annual data & SMS bundle
+PO-2044,Jumia Technologies Ltd,2026-11-10,345000,NGN,Open,Marketing,Q4 digital ads campaign
+PO-2045,Globacom Limited,2026-11-12,1100000,NGN,Open,IT,Corporate broadband install
+PO-2046,TotalEnergies Marketing Nigeria Plc,2026-11-15,2750000,NGN,Open,Operations,Diesel supply Q4
+PO-2047,Fan Milk Plc,2026-11-18,420000,NGN,Open,Facilities,Staff dairy supply
+PO-2048,BUA Cement Plc,2026-11-20,3200000,NGN,Open,Procurement,Cement restock
+PO-2049,Azikel Petroleum Ltd,2026-11-22,5400000,NGN,Open,Operations,AGO bulk purchase
+PO-2050,Chi Pharma Ltd,2026-11-25,780000,NGN,Open,Health & Safety,Clinic restock
+PO-2051,Okada Express Logistics,2026-11-27,150000,NGN,Open,Logistics,Last-mile delivery retainer
+PO-2052,Honeywell Flour Mills Plc,2026-11-30,640000,NGN,Open,Facilities,Canteen supply
